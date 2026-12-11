@@ -1,0 +1,21 @@
+# Local configuration and secrets
+.env
+.env.*
+.env.example
+
+# Runtime databases and journal files
+/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Dependencies, logs, and editor files
+node_modules/
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

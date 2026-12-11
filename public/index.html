@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Preference Calls</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Car Preference Calls</h1>
+    <p id="schedule"></p>
+  </header>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="columns">
+      <aside>
+        <section>
+          <h2>Call schedule</h2>
+          <button id="run">Run daily job now</button>
+          <ul id="runs"></ul>
+        </section>
+        <section>
+          <h2>Eligible list</h2>
+          <form id="contact">
+            <label for="number">Phone number</label>
+            <div class="row"><input id="number" type="tel" placeholder="+12025550101" required><button>Add</button></div>
+          </form>
+          <ul id="contacts"></ul>
+        </section>
+        <section>
+          <h2>Calls</h2>
+          <ul id="calls" class="calls"></ul>
+        </section>
+      </aside>
+      <article id="detail" hidden>
+        <section>
+          <h2 id="call-title"></h2>
+          <p id="call-meta"></p>
+          <div class="row">
+            <button id="start">Pick up simulated call</button>
+            <button id="record">Record turn</button>
+            <button id="end">End call</button>
+          </div>
+          <audio id="audio" controls hidden></audio>
+          <h3>Transcript</h3>
+          <ol id="transcript"></ol>
+        </section>
+        <section id="result" hidden>
+          <h2>Call result</h2>
+          <p id="gate"></p>
+          <h3>Extracted intent</h3>
+          <pre id="intent"></pre>
+          <h3>Database outcome</h3>
+          <pre id="database"></pre>
+          <form id="grade">
+            <label for="case">Eval case</label>
+            <select id="case" required>
+              <option value="">Select a case</option>
+              <option value="clear">Clear</option><option value="noisy">Noisy</option>
+              <option value="ambiguous">Ambiguous</option><option value="out-of-scope">Out of scope</option>
+            </select>
+            <label for="verdict">Verdict</label>
+            <select id="verdict" required>
+              <option value="">Select a verdict</option><option value="pass">Pass</option><option value="fail">Fail</option>
+            </select>
+            <label for="reason">Reason for failure</label>
+            <input id="reason">
+            <div class="row"><button id="save-grade">Save grade</button><a id="download" download>Download trace</a></div>
+            <p id="grade-status" role="status"></p>
+          </form>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
+
